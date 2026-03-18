@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Общежитие АМК — Алматинский Многопрофильный Колледж</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Mulish:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root[data-theme="dark"] {
+      --navy:   #0b1d3a;
+      --blue:   #1a4fa0;
+      --sky:    #3b82f6;
+      --gold:   #f5c842;
+      --cream:  #f9f5ee;
+      --white:  #ffffff;
+      --gray:   #8a9ab5;
+      --light:  #eef2fb;
+      --bg-main: #0b1d3a;
+      --bg-alt:  #091528;
+      --bg-footer: #060f1e;
+      --text-primary: #ffffff;
+      --text-secondary: #b4c5df;
+      --text-muted: #8a9ab5;
+      --border: rgba(255,255,255,.08);
+      --border-hover: rgba(245,200,66,.3);
+      --card-bg: linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+      --form-bg: rgba(255,255,255,.03);
+      --form-border: rgba(255,255,255,.1);
+      --form-input: rgba(255,255,255,.05);
+      --nav-bg: rgba(11,29,58,.75);
+      --ticker-bg: #f5c842;
+      --ticker-text: #0b1d3a;
+      --rule-num: rgba(59,130,246,.25);
+      --about-text: #b4c5df;
+      --stat-label: #8a9ab5;
+    }
+
+    :root[data-theme="light"] {
+      --navy:   #f0f4ff;
+      --blue:   #1a4fa0;
+      --sky:    #3b82f6;
+      --gold:   #d4a017;
+      --cream:  #1a4fa0;
+      --white:  #1a2340;
+      --gray:   #5a6b85;
+      --light:  #e0e8ff;
+      --bg-main: #f5f7ff;
+      --bg-alt:  #eaedfa;
+      --bg-footer: #dde3f5;
+      --text-primary: #0f1f3d;
+      --text-secondary: #2e4470;
+      --text-muted: #5a6b85;
+      --border: rgba(26,79,160,.12);
+      --border-hover: rgba(212,160,23,.5);
+      --card-bg: linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+      --form-bg: rgba(255,255,255,.8);
+      --form-border: rgba(26,79,160,.18);
+      --form-input: rgba(255,255,255,.9);
+      --nav-bg: rgba(245,247,255,.9);
+      --ticker-bg: #1a4fa0;
+      --ticker-text: #ffffff;
+      --rule-num: rgba(59,130,246,.3);
+      --about-text: #2e4470;
+      --stat-label: #5a6b85;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background .4s, color .4s;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform .1s, width .3s, height .3s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: left .12s ease-out, top .12s ease-out, width .3s, height .3s, opacity .3s;
+      opacity: .6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      backdrop-filter: blur(14px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: padding .4s, background .4s;
+    }
+    nav.scrolled { padding: .8rem 4rem; }
+    .logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: .85rem; font-weight: 800;
+      letter-spacing: .06em; color: var(--text-primary); line-height: 1.3;
+      transition: color .4s;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .8rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-muted);
+      text-decoration: none; position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--gold); transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── CONTROLS (theme + lang) ── */
+    .nav-controls {
+      display: flex; align-items: center; gap: .75rem;
+    }
+
+    /* LANG TOGGLE */
+    .lang-toggle {
+      display: flex; align-items: center;
+      background: var(--form-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: background .4s, border-color .4s;
+    }
+    .lang-btn {
+      font-family: 'Unbounded', sans-serif;
+      font-size: .65rem; font-weight: 800;
+      letter-spacing: .08em;
+      padding: .45rem .75rem;
+      background: transparent;
+      border: none; cursor: pointer;
+      color: var(--text-muted);
+      transition: background .25s, color .25s;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0b1d3a;
+    }
+    [data-theme="light"] .lang-btn.active { color: #0b1d3a; }
+
+    /* THEME TOGGLE */
+    .theme-toggle {
+      width: 44px; height: 24px;
+      background: var(--form-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative; cursor: pointer;
+      transition: background .4s, border-color .4s;
+      flex-shrink: 0;
+    }
+    .theme-toggle::before {
+      content: '';
+      position: absolute; top: 3px; left: 3px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .4s;
+      box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    }
+    [data-theme="light"] .theme-toggle::before {
+      transform: translateX(20px);
+    }
+    .theme-toggle .toggle-icon {
+      position: absolute; top: 50%;
+      font-size: .6rem; transform: translateY(-50%);
+      transition: opacity .3s;
+    }
+    .theme-toggle .icon-moon { left: 5px; }
+    .theme-toggle .icon-sun  { right: 5px; opacity: 0; }
+    [data-theme="light"] .theme-toggle .icon-moon { opacity: 0; }
+    [data-theme="light"] .theme-toggle .icon-sun  { opacity: 1; }
+
+    .nav-btn {
+      background: var(--gold); color: #0b1d3a;
+      font-family: 'Unbounded', sans-serif;
+      font-size: .7rem; font-weight: 800;
+      letter-spacing: .08em; padding: .65rem 1.4rem;
+      border: none; border-radius: 4px; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,200,66,.3); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,79,160,.45) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(59,130,246,.2) 0%, transparent 60%),
+        var(--bg-main);
+      transition: background .4s;
+    }
+    [data-theme="light"] .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(59,130,246,.15) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(26,79,160,.1) 0%, transparent 60%),
+        var(--bg-main);
+    }
+    .stars { position: absolute; inset: 0; overflow: hidden; transition: opacity .4s; }
+    [data-theme="light"] .stars { opacity: 0; }
+    .star {
+      position: absolute; background: white; border-radius: 50%;
+      animation: twinkle var(--d, 4s) ease-in-out infinite var(--del, 0s);
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: .15; transform: scale(1); }
+      50%      { opacity: .8;  transform: scale(1.4); }
+    }
+    .shape {
+      position: absolute; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(245,200,66,.1));
+      animation: floatShape var(--fd,12s) ease-in-out infinite;
+    }
+    @keyframes floatShape {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-30px) rotate(8deg); }
+    }
+    .hero-content {
+      position: relative; z-index: 2; padding: 0 4rem;
+      max-width: 780px;
+      animation: heroReveal .9s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(245,200,66,.35);
+      padding: .4rem 1rem; border-radius: 2px; margin-bottom: 1.6rem;
+      animation: heroReveal .9s .15s cubic-bezier(.16,1,.3,1) both;
+    }
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -.02em; color: var(--text-primary);
+      animation: heroReveal .9s .25s cubic-bezier(.16,1,.3,1) both;
+      transition: color .4s;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      margin-top: 1.4rem; font-size: 1.05rem; font-weight: 300;
+      color: var(--text-secondary); line-height: 1.7; max-width: 520px;
+      animation: heroReveal .9s .35s cubic-bezier(.16,1,.3,1) both;
+      transition: color .4s;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.4rem; flex-wrap: wrap;
+      animation: heroReveal .9s .45s cubic-bezier(.16,1,.3,1) both;
+    }
+    .btn-primary {
+      background: var(--gold); color: #0b1d3a;
+      font-family: 'Unbounded', sans-serif;
+      font-size: .78rem; font-weight: 800;
+      letter-spacing: .06em; padding: .9rem 2.2rem;
+      border: none; border-radius: 4px; cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(245,200,66,.35); }
+    .btn-outline {
+      background: transparent; color: var(--text-primary);
+      font-family: 'Unbounded', sans-serif;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .06em; padding: .9rem 2.2rem;
+      border: 1.5px solid var(--border); border-radius: 4px; cursor: pointer;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-outline:hover { border-color: var(--text-primary); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem; flex-wrap: wrap;
+      animation: heroReveal .9s .55s cubic-bezier(.16,1,.3,1) both;
+    }
+    .stat-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--gold);
+    }
+    .stat-label { font-size: .78rem; color: var(--stat-label); margin-top: .2rem; transition: color .4s; }
+
+    /* hero visual card */
+    .hero-visual {
+      position: absolute; right: 4rem; top: 50%;
+      transform: translateY(-50%); width: 420px;
+      animation: heroReveal .9s .3s cubic-bezier(.16,1,.3,1) both;
+    }
+    .dorm-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 40px 80px rgba(0,0,0,.3);
+      transition: background .4s, border-color .4s;
+    }
+    .dorm-card-img { width: 100%; height: 240px; object-fit: cover; }
+    .building-svg { width: 100%; height: 100%; }
+    .dorm-card-body { padding: 1.4rem 1.6rem; }
+    .dorm-card-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: .85rem; font-weight: 700; color: var(--text-primary);
+      transition: color .4s;
+    }
+    .dorm-card-addr { font-size: .78rem; color: var(--text-muted); margin-top: .4rem; display: flex; align-items: center; gap: .4rem; transition: color .4s; }
+    .dorm-card-badges { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .badge {
+      font-size: .7rem; font-weight: 600; letter-spacing: .06em;
+      padding: .3rem .7rem; border-radius: 3px;
+      background: rgba(59,130,246,.15); color: #3b82f6;
+      border: 1px solid rgba(59,130,246,.25);
+      transition: background .4s;
+    }
+    .badge.gold { background: rgba(245,200,66,.15); color: var(--gold); border-color: rgba(245,200,66,.25); }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -.02em; color: var(--text-primary); transition: color .4s;
+    }
+    .section-sub { color: var(--text-muted); font-size: .95rem; line-height: 1.7; max-width: 520px; margin-top: .8rem; transition: color .4s; }
+    .divider { width: 48px; height: 3px; background: linear-gradient(90deg,var(--gold),transparent); margin: 1.4rem 0 2.4rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg-main); transition: background .4s; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; height: 400px;
+      background: linear-gradient(145deg,#1a3a70,#0d2650);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,.2);
+    }
+    [data-theme="light"] .about-img { box-shadow: 0 30px 60px rgba(26,79,160,.15); }
+    .about-img-accent {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 180px; height: 120px; background: var(--gold);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      box-shadow: 0 20px 40px rgba(245,200,66,.25);
+    }
+    .about-img-accent .num { font-family: 'Unbounded', sans-serif; font-size: 2.4rem; font-weight: 800; color: #0b1d3a; }
+    .about-img-accent .lbl { font-size: .72rem; font-weight: 700; color: #0b1d3a; text-align: center; padding: 0 .5rem; }
+    .about-text p { color: var(--about-text); line-height: 1.8; margin-bottom: 1.2rem; font-size: .95rem; transition: color .4s; }
+    .about-list { list-style: none; margin-top: 1rem; }
+    .about-list li { display: flex; align-items: flex-start; gap: .8rem; color: var(--about-text); font-size: .9rem; margin-bottom: .8rem; transition: color .4s; }
+    .about-list li::before { content: '▸'; color: var(--gold); margin-top: .1rem; flex-shrink: 0; }
+
+    /* ── ROOMS ── */
+    #rooms { background: var(--bg-alt); transition: background .4s; }
+    .rooms-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .room-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .35s, box-shadow .35s, border-color .35s, background .4s;
+      cursor: pointer;
+    }
+    .room-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,.15); border-color: var(--border-hover); }
+    .room-img { height: 200px; position: relative; overflow: hidden; }
+    .room-img svg { width: 100%; height: 100%; }
+    .room-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; background: var(--gold);
+      color: #0b1d3a; padding: .3rem .7rem; border-radius: 3px;
+    }
+    .room-body { padding: 1.4rem 1.5rem 1.8rem; }
+    .room-name { font-family: 'Unbounded', sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .5rem; color: var(--text-primary); transition: color .4s; }
+    .room-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; transition: color .4s; }
+    .room-features { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .rf {
+      font-size: .68rem; font-weight: 600;
+      background: rgba(59,130,246,.1); color: #3b82f6;
+      border: 1px solid rgba(59,130,246,.2);
+      padding: .25rem .6rem; border-radius: 3px;
+    }
+    .room-price { display: flex; align-items: baseline; gap: .4rem; margin-top: 1.2rem; }
+    .price-num { font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+    .price-unit { font-size: .78rem; color: var(--text-muted); transition: color .4s; }
+
+    /* ── AMENITIES ── */
+    #amenities { background: var(--bg-main); transition: background .4s; }
+    .amenities-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .amenity-card {
+      padding: 2rem 1.5rem; border: 1px solid var(--border);
+      border-radius: 14px; background: var(--form-bg);
+      text-align: center; transition: transform .3s, border-color .3s, background .4s;
+    }
+    .amenity-card:hover { transform: translateY(-6px); border-color: var(--border-hover); }
+    .amenity-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .amenity-name { font-family: 'Unbounded', sans-serif; font-size: .8rem; font-weight: 700; margin-bottom: .5rem; color: var(--text-primary); transition: color .4s; }
+    .amenity-desc { font-size: .78rem; color: var(--text-muted); line-height: 1.5; transition: color .4s; }
+
+    /* ── RULES ── */
+    #rules { background: var(--bg-alt); transition: background .4s; }
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .rule-item {
+      display: flex; gap: 1.2rem; padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px; background: var(--form-bg);
+      transition: border-color .3s, background .4s;
+    }
+    .rule-item:hover { border-color: rgba(59,130,246,.3); }
+    .rule-num { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--rule-num); line-height: 1; flex-shrink: 0; width: 48px; transition: color .4s; }
+    .rule-text h4 { font-family: 'Unbounded', sans-serif; font-size: .82rem; font-weight: 700; margin-bottom: .4rem; color: var(--text-primary); transition: color .4s; }
+    .rule-text p { font-size: .82rem; color: var(--text-muted); line-height: 1.6; transition: color .4s; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-main); transition: background .4s; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .contact-info .info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.6rem; }
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(59,130,246,.1);
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .info-label { font-size: .7rem; color: var(--text-muted); letter-spacing: .1em; text-transform: uppercase; transition: color .4s; }
+    .info-val { font-size: .95rem; font-weight: 600; margin-top: .2rem; color: var(--text-primary); transition: color .4s; }
+    .form-card { background: var(--form-bg); border: 1px solid var(--form-border); border-radius: 16px; padding: 2.4rem; transition: background .4s, border-color .4s; }
+    .form-title { font-family: 'Unbounded', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 1.6rem; color: var(--text-primary); transition: color .4s; }
+    .form-row { margin-bottom: 1.2rem; }
+    .form-row label { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .5rem; transition: color .4s; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; background: var(--form-input);
+      border: 1px solid var(--form-border);
+      border-radius: 8px; padding: .85rem 1rem;
+      color: var(--text-primary); font-family: 'Mulish', sans-serif;
+      font-size: .9rem; outline: none; transition: border-color .3s, background .4s, color .4s;
+    }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--sky); }
+    .form-row textarea { height: 110px; resize: none; }
+    .form-row select option { background: var(--bg-main); color: var(--text-primary); }
+    .form-submit {
+      width: 100%; background: var(--gold); color: #0b1d3a;
+      font-family: 'Unbounded', sans-serif;
+      font-size: .78rem; font-weight: 800;
+      letter-spacing: .06em; padding: 1rem;
+      border: none; border-radius: 8px; cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245,200,66,.3); }
+
+    /* ── MAP ── */
+    #map-section { background: var(--bg-alt); padding: 0; transition: background .4s; }
+    .map-header { padding: 5rem 4rem 2rem; }
+    .map-frame { width: 100%; height: 420px; border: none; filter: saturate(.7) contrast(1.1); }
+    [data-theme="light"] .map-frame { filter: saturate(.9) contrast(1.05); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-footer);
+      padding: 3rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+      transition: background .4s, border-color .4s;
+    }
+    .footer-logo { font-family: 'Unbounded', sans-serif; font-size: .85rem; font-weight: 800; line-height: 1.4; color: var(--text-primary); transition: color .4s; }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a { font-size: .78rem; color: var(--text-muted); text-decoration: none; transition: color .3s; }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-copy { font-size: .72rem; color: var(--text-muted); transition: color .4s; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── TICKER ── */
+    .ticker-wrap { background: var(--ticker-bg); overflow: hidden; white-space: nowrap; padding: .55rem 0; transition: background .4s; }
+    .ticker-inner { display: inline-block; animation: ticker 28s linear infinite; }
+    .ticker-inner span {
+      font-family: 'Unbounded', sans-serif;
+      font-size: .68rem; font-weight: 800;
+      letter-spacing: .1em; color: var(--ticker-text);
+      margin: 0 2.5rem; transition: color .4s;
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* responsive */
+    @media (max-width: 1100px) {
+      .hero-visual { display: none; }
+      nav { padding: 1rem 2rem; }
+      section { padding: 5rem 2rem; }
+      .about-grid, .contact-wrap, .rules-grid { grid-template-columns: 1fr; }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .amenities-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.2rem; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .hero-content { padding: 0 1.2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .nav-controls { gap: .5rem; }
+      .nav-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">АМК<br><span>ОБЩЕЖИТИЕ</span></div>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav_about">О нас</a></li>
+    <li><a href="#rooms" data-i18n="nav_rooms">Номера</a></li>
+    <li><a href="#amenities" data-i18n="nav_amenities">Удобства</a></li>
+    <li><a href="#rules" data-i18n="nav_rules">Правила</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Контакты</a></li>
+  </ul>
+  <div class="nav-controls">
+    <!-- Language toggle -->
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btnKz" onclick="setLang('kz')">ҚАЗ</button>
+    </div>
+    <!-- Theme toggle -->
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Сменить тему">
+      <span class="toggle-icon icon-moon">🌙</span>
+      <span class="toggle-icon icon-sun">☀️</span>
+    </div>
+    <button class="nav-btn" data-i18n="nav_apply" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Подать заявку</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:64px">
+  <div class="ticker-inner" id="tickerInner">
+    <span>🏠 КОМФОРТНОЕ ПРОЖИВАНИЕ</span>
+    <span>📚 РЯДОМ С УЧЕБНЫМ КОРПУСОМ</span>
+    <span>🔒 БЕЗОПАСНОСТЬ 24/7</span>
+    <span>🍽 СТОЛОВАЯ НА ТЕРРИТОРИИ</span>
+    <span>📶 БЕСПЛАТНЫЙ WI-FI</span>
+    <span>🌍 УЛ. ЖАНДОСОВА 63, АЛМАТЫ</span>
+    <span>🏠 КОМФОРТНОЕ ПРОЖИВАНИЕ</span>
+    <span>📚 РЯДОМ С УЧЕБНЫМ КОРПУСОМ</span>
+    <span>🔒 БЕЗОПАСНОСТЬ 24/7</span>
+    <span>🍽 СТОЛОВАЯ НА ТЕРРИТОРИИ</span>
+    <span>📶 БЕСПЛАТНЫЙ WI-FI</span>
+    <span>🌍 УЛ. ЖАНДОСОВА 63, АЛМАТЫ</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="shape" style="width:400px;height:400px;top:-100px;right:-100px;--fd:14s;opacity:.3;"></div>
+  <div class="shape" style="width:200px;height:200px;bottom:80px;left:60%;--fd:10s;opacity:.2;"></div>
+  <div class="shape" style="width:120px;height:120px;top:40%;left:5%;--fd:8s;opacity:.25;"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero_tag">Алматинский Многопрофильный Колледж</div>
+    <h1 data-i18n="hero_title">Твой дом<br>на время <em>учёбы</em></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Современное общежитие АМК — комфортное, безопасное и доступное жильё для студентов. Жандосова 63, Алматы.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" data-i18n="hero_btn1" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Смотреть номера</button>
+      <button class="btn-outline" data-i18n="hero_btn2" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Оставить заявку</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" id="cnt1">0</div>
+        <div class="stat-label" data-i18n="stat1">Мест в общежитии</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="cnt2">0</div>
+        <div class="stat-label" data-i18n="stat2">Лет работы</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="cnt3">0%</div>
+        <div class="stat-label" data-i18n="stat3">Заполняемость</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="dorm-card">
+      <div class="dorm-card-img">
+        <svg class="building-svg" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a3a70"/>
+              <stop offset="100%" stop-color="#0d2650"/>
+            </linearGradient>
+            <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2563a8"/>
+              <stop offset="100%" stop-color="#1a4a85"/>
+            </linearGradient>
+          </defs>
+          <rect width="420" height="240" fill="url(#sky1)"/>
+          <circle cx="370" cy="40" r="22" fill="#f5c842" opacity=".8"/>
+          <circle cx="382" cy="32" r="18" fill="#0d2650"/>
+          <circle cx="50" cy="30" r="1.5" fill="white" opacity=".7"/>
+          <circle cx="120" cy="20" r="1" fill="white" opacity=".5"/>
+          <circle cx="200" cy="45" r="1.2" fill="white" opacity=".6"/>
+          <circle cx="280" cy="25" r="1" fill="white" opacity=".4"/>
+          <circle cx="310" cy="55" r="1.5" fill="white" opacity=".7"/>
+          <rect x="60" y="80" width="300" height="160" fill="url(#bldg)" rx="4"/>
+          <rect x="90" y="100" width="28" height="22" fill="#f5c842" opacity=".9" rx="2"/>
+          <rect x="136" y="100" width="28" height="22" fill="#f5c842" opacity=".7" rx="2"/>
+          <rect x="182" y="100" width="28" height="22" fill="white" opacity=".2" rx="2"/>
+          <rect x="228" y="100" width="28" height="22" fill="#f5c842" opacity=".85" rx="2"/>
+          <rect x="274" y="100" width="28" height="22" fill="white" opacity=".15" rx="2"/>
+          <rect x="320" y="100" width="28" height="22" fill="#f5c842" opacity=".6" rx="2"/>
+          <rect x="90" y="140" width="28" height="22" fill="white" opacity=".15" rx="2"/>
+          <rect x="136" y="140" width="28" height="22" fill="#f5c842" opacity=".75" rx="2"/>
+          <rect x="182" y="140" width="28" height="22" fill="#f5c842" opacity=".9" rx="2"/>
+          <rect x="228" y="140" width="28" height="22" fill="white" opacity=".2" rx="2"/>
+          <rect x="274" y="140" width="28" height="22" fill="#f5c842" opacity=".8" rx="2"/>
+          <rect x="320" y="140" width="28" height="22" fill="white" opacity=".1" rx="2"/>
+          <rect x="90" y="180" width="28" height="22" fill="#f5c842" opacity=".6" rx="2"/>
+          <rect x="136" y="180" width="28" height="22" fill="white" opacity=".2" rx="2"/>
+          <rect x="182" y="180" width="28" height="22" fill="#f5c842" opacity=".5" rx="2"/>
+          <rect x="228" y="180" width="28" height="22" fill="#f5c842" opacity=".9" rx="2"/>
+          <rect x="274" y="180" width="28" height="22" fill="white" opacity=".15" rx="2"/>
+          <rect x="320" y="180" width="28" height="22" fill="#f5c842" opacity=".7" rx="2"/>
+          <rect x="175" y="195" width="70" height="45" fill="#0d2650" rx="3"/>
+          <rect x="185" y="200" width="24" height="40" fill="#1a3570" rx="2"/>
+          <rect x="215" y="200" width="24" height="40" fill="#1a3570" rx="2"/>
+          <rect x="155" y="88" width="110" height="18" fill="#f5c842" opacity=".9" rx="3"/>
+          <text x="210" y="101" fill="#0b1d3a" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">АМК ОБЩЕЖИТИЕ</text>
+          <rect x="0" y="230" width="420" height="10" fill="#071020"/>
+          <rect x="175" y="230" width="70" height="10" fill="#1a3570" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="dorm-card-body">
+        <div class="dorm-card-title" data-i18n="card_title">Общежитие АМК</div>
+        <div class="dorm-card-addr">📍 <span data-i18n="card_addr">ул. Жандосова 63, Алматы</span></div>
+        <div class="dorm-card-badges">
+          <span class="badge gold" data-i18n="badge1">Студентам АМК</span>
+          <span class="badge">Wi-Fi</span>
+          <span class="badge" data-i18n="badge2">Охрана</span>
+          <span class="badge" data-i18n="badge3">Столовая</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal" data-i18n="about_label">О нас</div>
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img">
+        <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a4fa0"/><stop offset="100%" stop-color="#0b1d3a"/></linearGradient></defs>
+          <rect width="480" height="400" fill="url(#abg)"/>
+          <rect x="40" y="60" width="400" height="280" fill="rgba(255,255,255,.03)" rx="8"/>
+          <rect x="60" y="200" width="160" height="80" fill="#1a4fa0" rx="6"/>
+          <rect x="60" y="200" width="160" height="22" fill="#2563a8" rx="6"/>
+          <rect x="68" y="170" width="144" height="36" fill="#f9f5ee" opacity=".9" rx="4"/>
+          <rect x="74" y="175" width="60" height="26" fill="white" opacity=".8" rx="4"/>
+          <rect x="144" y="175" width="60" height="26" fill="white" opacity=".6" rx="4"/>
+          <rect x="280" y="180" width="140" height="10" fill="#2563a8" rx="3"/>
+          <rect x="285" y="190" width="8" height="80" fill="#1a4fa0" rx="2"/>
+          <rect x="402" y="190" width="8" height="80" fill="#1a4fa0" rx="2"/>
+          <rect x="310" y="155" width="80" height="26" fill="#374151" rx="3"/>
+          <rect x="310" y="179" width="80" height="4" fill="#1f2937" rx="1"/>
+          <rect x="295" y="182" width="110" height="3" fill="#111827" rx="1"/>
+          <rect x="316" y="160" width="68" height="18" fill="#60a5fa" opacity=".6" rx="2"/>
+          <rect x="395" y="120" width="6" height="60" fill="#f5c842" opacity=".5" rx="2"/>
+          <polygon points="380,120 426,120 410,100" fill="#f5c842" opacity=".7"/>
+          <circle cx="398" cy="60" r="30" fill="rgba(245,200,66,.08)"/>
+          <rect x="170" y="80" width="140" height="100" fill="#1a3a70" rx="6"/>
+          <rect x="176" y="86" width="62" height="88" fill="rgba(59,130,246,.2)" rx="3"/>
+          <rect x="244" y="86" width="60" height="88" fill="rgba(59,130,246,.3)" rx="3"/>
+          <circle cx="270" cy="130" r="18" fill="#f5c842" opacity=".5"/>
+          <circle cx="278" cy="124" r="14" fill="#1a3a70"/>
+          <rect x="60" y="80" width="80" height="110" fill="#1a4fa0" rx="4"/>
+          <rect x="64" y="84" width="34" height="102" fill="#2259a0" rx="3"/>
+          <rect x="102" y="84" width="34" height="102" fill="#1e53a0" rx="3"/>
+          <circle cx="83" cy="136" r="3" fill="#f5c842" opacity=".8"/>
+          <circle cx="120" cy="136" r="3" fill="#f5c842" opacity=".8"/>
+          <rect x="40" y="320" width="400" height="20" fill="rgba(0,0,0,.3)" rx="4"/>
+        </svg>
+      </div>
+      <div class="about-img-accent">
+        <div class="num">15+</div>
+        <div class="lbl" data-i18n="about_accent">лет для студентов</div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <div class="section-label" data-i18n="about_label">О нас</div>
+      <h2 class="section-title" data-i18n="about_title">Уютное место для<br>твоего развития</h2>
+      <div class="divider"></div>
+      <p data-i18n="about_p1">Общежитие Алматинского Многопрофильного Колледжа расположено по адресу ул. Жандосова 63 и предоставляет комфортные условия проживания для студентов со всех уголков Казахстана.</p>
+      <p data-i18n="about_p2">Мы обеспечиваем безопасную и благоприятную среду, чтобы вы могли сосредоточиться на учёбе и саморазвитии, не беспокоясь о бытовых вопросах.</p>
+      <ul class="about-list">
+        <li data-i18n="about_li1">Круглосуточная охрана и видеонаблюдение</li>
+        <li data-i18n="about_li2">Вблизи учебных корпусов АМК и остановок транспорта</li>
+        <li data-i18n="about_li3">Регулярная уборка и обслуживание</li>
+        <li data-i18n="about_li4">Комендант и воспитатель на территории</li>
+        <li data-i18n="about_li5">Тихие часы и порядок в корпусах</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="section-label reveal" data-i18n="rooms_label">Варианты размещения</div>
+  <h2 class="section-title reveal" data-i18n="rooms_title">Выберите свой номер</h2>
+  <p class="section-sub reveal" data-i18n="rooms_sub">Мы предлагаем несколько форматов проживания — для тех, кто ценит уединение или предпочитает жить с однокурсниками.</p>
+  <div class="divider reveal"></div>
+  <div class="rooms-grid">
+    <div class="room-card reveal reveal-delay-1">
+      <div class="room-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="340" height="200" fill="#0d2650"/>
+          <rect x="20" y="30" width="300" height="150" fill="rgba(26,79,160,.15)" rx="6"/>
+          <rect x="30" y="100" width="120" height="60" fill="#1a4fa0" rx="5"/>
+          <rect x="30" y="100" width="120" height="18" fill="#2563a8" rx="5"/>
+          <rect x="36" y="75" width="108" height="28" fill="#f9f5ee" opacity=".9" rx="3"/>
+          <rect x="40" y="79" width="44" height="20" fill="white" opacity=".85" rx="3"/>
+          <rect x="190" y="100" width="120" height="60" fill="#1a4fa0" rx="5"/>
+          <rect x="190" y="100" width="120" height="18" fill="#2563a8" rx="5"/>
+          <rect x="196" y="75" width="108" height="28" fill="#f9f5ee" opacity=".9" rx="3"/>
+          <rect x="200" y="79" width="44" height="20" fill="white" opacity=".85" rx="3"/>
+          <rect x="150" y="55" width="40" height="8" fill="#2563a8" rx="2"/>
+          <rect x="153" y="63" width="5" height="60" fill="#1a4fa0"/>
+          <rect x="182" y="63" width="5" height="60" fill="#1a4fa0"/>
+          <rect x="130" y="30" width="80" height="60" fill="#1a3a70" rx="4"/>
+          <rect x="133" y="33" width="35" height="54" fill="rgba(59,130,246,.25)" rx="2"/>
+          <rect x="172" y="33" width="35" height="54" fill="rgba(59,130,246,.2)" rx="2"/>
+          <rect x="0" y="170" width="340" height="30" fill="rgba(0,0,0,.3)"/>
+          <rect x="0" y="0" width="340" height="3" fill="#f5c842"/>
+        </svg>
+        <div class="room-tag" data-i18n="room1_tag">Популярный</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name" data-i18n="room1_name">2-местный номер</div>
+        <div class="room-desc" data-i18n="room1_desc">Просторный номер на двух студентов. Две кровати, два рабочих места, общий шкаф. Отличный вариант для тех, кто хочет жить с другом или однокурсником.</div>
+        <div class="room-features">
+          <span class="rf" data-i18n="r1f1">2 кровати</span>
+          <span class="rf" data-i18n="r1f2">2 стола</span>
+          <span class="rf" data-i18n="r1f3">Шкаф</span>
+          <span class="rf">Wi-Fi</span>
+        </div>
+        <div class="room-price">
+          <span class="price-num">15 000 ₸</span>
+          <span class="price-unit" data-i18n="per_month">/ месяц</span>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal reveal-delay-2">
+      <div class="room-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="340" height="200" fill="#091528"/>
+          <rect x="20" y="30" width="300" height="150" fill="rgba(26,79,160,.1)" rx="6"/>
+          <rect x="20" y="110" width="88" height="58" fill="#1a4fa0" rx="4"/>
+          <rect x="20" y="110" width="88" height="16" fill="#2563a8" rx="4"/>
+          <rect x="24" y="86" width="80" height="26" fill="#f9f5ee" opacity=".9" rx="3"/>
+          <rect x="126" y="110" width="88" height="58" fill="#1a4fa0" rx="4"/>
+          <rect x="126" y="110" width="88" height="16" fill="#2563a8" rx="4"/>
+          <rect x="130" y="86" width="80" height="26" fill="#f9f5ee" opacity=".9" rx="3"/>
+          <rect x="232" y="110" width="88" height="58" fill="#1a4fa0" rx="4"/>
+          <rect x="232" y="110" width="88" height="16" fill="#2563a8" rx="4"/>
+          <rect x="236" y="86" width="80" height="26" fill="#f9f5ee" opacity=".9" rx="3"/>
+          <rect x="100" y="30" width="140" height="50" fill="#1a3a70" rx="4"/>
+          <rect x="103" y="33" width="63" height="44" fill="rgba(59,130,246,.2)" rx="2"/>
+          <rect x="170" y="33" width="67" height="44" fill="rgba(59,130,246,.25)" rx="2"/>
+          <rect x="0" y="170" width="340" height="30" fill="rgba(0,0,0,.4)"/>
+          <rect x="0" y="0" width="340" height="3" fill="#3b82f6"/>
+        </svg>
+        <div class="room-tag" data-i18n="room2_tag">Эконом</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name" data-i18n="room2_name">3-местный номер</div>
+        <div class="room-desc" data-i18n="room2_desc">Бюджетный вариант для трёх студентов. Идеально для тех, кто приехал из другого города и хочет сэкономить на проживании.</div>
+        <div class="room-features">
+          <span class="rf" data-i18n="r2f1">3 кровати</span>
+          <span class="rf" data-i18n="r2f2">3 стола</span>
+          <span class="rf" data-i18n="r2f3">3 шкафа</span>
+          <span class="rf">Wi-Fi</span>
+        </div>
+        <div class="room-price">
+          <span class="price-num">10 000 ₸</span>
+          <span class="price-unit" data-i18n="per_month">/ месяц</span>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal reveal-delay-3">
+      <div class="room-img">
+        <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="340" height="200" fill="#0b1d3a"/>
+          <rect x="20" y="30" width="300" height="150" fill="rgba(245,200,66,.04)" rx="6"/>
+          <rect x="110" y="100" width="120" height="68" fill="#1a4fa0" rx="6"/>
+          <rect x="110" y="100" width="120" height="20" fill="#2563a8" rx="6"/>
+          <rect x="116" y="72" width="108" height="32" fill="#f9f5ee" opacity=".92" rx="4"/>
+          <rect x="122" y="76" width="45" height="24" fill="white" opacity=".9" rx="3"/>
+          <rect x="260" y="70" width="60" height="8" fill="#2563a8" rx="2"/>
+          <rect x="264" y="78" width="5" height="80" fill="#1a4fa0"/>
+          <rect x="309" y="78" width="5" height="80" fill="#1a4fa0"/>
+          <rect x="270" y="50" width="50" height="22" fill="#374151" rx="2"/>
+          <rect x="270" y="70" width="50" height="3" fill="#1f2937"/>
+          <rect x="255" y="72" width="70" height="2" fill="#111827"/>
+          <rect x="275" y="54" width="40" height="15" fill="#60a5fa" opacity=".5" rx="1"/>
+          <rect x="20" y="115" width="50" height="50" fill="#1a3a70" rx="4"/>
+          <rect x="41" y="90" width="4" height="26" fill="#f5c842" opacity=".4" rx="2"/>
+          <polygon points="32,90 58,90 46,74" fill="#f5c842" opacity=".6"/>
+          <circle cx="43" cy="50" r="22" fill="rgba(245,200,66,.06)"/>
+          <rect x="130" y="30" width="80" height="60" fill="#1a3a70" rx="4"/>
+          <rect x="133" y="33" width="35" height="54" fill="rgba(59,130,246,.3)" rx="2"/>
+          <rect x="172" y="33" width="35" height="54" fill="rgba(59,130,246,.2)" rx="2"/>
+          <rect x="0" y="170" width="340" height="30" fill="rgba(0,0,0,.35)"/>
+          <rect x="0" y="0" width="340" height="3" fill="#f5c842"/>
+        </svg>
+        <div class="room-tag" data-i18n="room3_tag">Премиум</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name" data-i18n="room3_name">1-местный номер</div>
+        <div class="room-desc" data-i18n="room3_desc">Индивидуальное пространство для тех, кто ценит тишину и уединение. Оборудован всем необходимым для комфортной жизни и учёбы.</div>
+        <div class="room-features">
+          <span class="rf" data-i18n="r3f1">Своя комната</span>
+          <span class="rf" data-i18n="r3f2">Рабочий стол</span>
+          <span class="rf" data-i18n="r3f3">Шкаф</span>
+          <span class="rf">Wi-Fi</span>
+        </div>
+        <div class="room-price">
+          <span class="price-num">25 000 ₸</span>
+          <span class="price-unit" data-i18n="per_month">/ месяц</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="section-label reveal" data-i18n="amen_label">Инфраструктура</div>
+  <h2 class="section-title reveal" data-i18n="amen_title">Всё что нужно — рядом</h2>
+  <p class="section-sub reveal" data-i18n="amen_sub">Общежитие оснащено всем необходимым для комфортного проживания и успешной учёбы.</p>
+  <div class="divider reveal"></div>
+  <div class="amenities-grid">
+    <div class="amenity-card reveal reveal-delay-1"><div class="amenity-icon">🍽️</div><div class="amenity-name" data-i18n="a1_name">Столовая</div><div class="amenity-desc" data-i18n="a1_desc">Горячее питание трижды в день. Завтрак, обед и ужин по доступным ценам.</div></div>
+    <div class="amenity-card reveal reveal-delay-2"><div class="amenity-icon">📶</div><div class="amenity-name" data-i18n="a2_name">Бесплатный Wi-Fi</div><div class="amenity-desc" data-i18n="a2_desc">Высокоскоростной интернет во всех комнатах и общих зонах общежития.</div></div>
+    <div class="amenity-card reveal reveal-delay-3"><div class="amenity-icon">🔒</div><div class="amenity-name" data-i18n="a3_name">Охрана 24/7</div><div class="amenity-desc" data-i18n="a3_desc">Круглосуточная охрана, видеонаблюдение и пропускной режим для безопасности.</div></div>
+    <div class="amenity-card reveal reveal-delay-4"><div class="amenity-icon">🚿</div><div class="amenity-name" data-i18n="a4_name">Душевые и санузлы</div><div class="amenity-desc" data-i18n="a4_desc">Раздельные санузлы на каждом этаже, регулярная уборка и дезинфекция.</div></div>
+    <div class="amenity-card reveal reveal-delay-1"><div class="amenity-icon">📚</div><div class="amenity-name" data-i18n="a5_name">Учебная комната</div><div class="amenity-desc" data-i18n="a5_desc">Специальная комната для подготовки к занятиям с удобными рабочими местами.</div></div>
+    <div class="amenity-card reveal reveal-delay-2"><div class="amenity-icon">🧺</div><div class="amenity-name" data-i18n="a6_name">Прачечная</div><div class="amenity-desc" data-i18n="a6_desc">Стиральные машины на территории для самостоятельной стирки вещей.</div></div>
+    <div class="amenity-card reveal reveal-delay-3"><div class="amenity-icon">🏃</div><div class="amenity-name" data-i18n="a7_name">Спортзона</div><div class="amenity-desc" data-i18n="a7_desc">Площадка для спортивных игр и физической активности на свежем воздухе.</div></div>
+    <div class="amenity-card reveal reveal-delay-4"><div class="amenity-icon">🏥</div><div class="amenity-name" data-i18n="a8_name">Медпункт</div><div class="amenity-desc" data-i18n="a8_desc">Медицинский кабинет и первая помощь при необходимости для жильцов.</div></div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="section-label reveal" data-i18n="rules_label">Порядок проживания</div>
+  <h2 class="section-title reveal" data-i18n="rules_title">Правила общежития</h2>
+  <p class="section-sub reveal" data-i18n="rules_sub">Соблюдение правил — залог комфорта и уважения для всех жильцов.</p>
+  <div class="divider reveal"></div>
+  <div class="rules-grid">
+    <div class="rule-item reveal reveal-delay-1"><div class="rule-num">01</div><div class="rule-text"><h4 data-i18n="rule1_title">Тихие часы</h4><p data-i18n="rule1_desc">С 23:00 до 07:00 — тихий час. Просьба соблюдать тишину и не мешать другим жильцам отдыхать.</p></div></div>
+    <div class="rule-item reveal reveal-delay-2"><div class="rule-num">02</div><div class="rule-text"><h4 data-i18n="rule2_title">Пропускной режим</h4><p data-i18n="rule2_desc">Вход только по студенческому удостоверению или пропуску. Посетители допускаются до 21:00.</p></div></div>
+    <div class="rule-item reveal reveal-delay-3"><div class="rule-num">03</div><div class="rule-text"><h4 data-i18n="rule3_title">Чистота и порядок</h4><p data-i18n="rule3_desc">Каждый жилец отвечает за чистоту в комнате и на своём этаже. Еженедельная проверка.</p></div></div>
+    <div class="rule-item reveal reveal-delay-4"><div class="rule-num">04</div><div class="rule-text"><h4 data-i18n="rule4_title">Алкоголь и курение</h4><p data-i18n="rule4_desc">На территории общежития запрещено курение и употребление алкоголя. За нарушение — отчисление.</p></div></div>
+    <div class="rule-item reveal reveal-delay-1"><div class="rule-num">05</div><div class="rule-text"><h4 data-i18n="rule5_title">Учёт посещаемости</h4><p data-i18n="rule5_desc">Отсутствие ночью без уважительной причины фиксируется. Необходимо уведомлять коменданта.</p></div></div>
+    <div class="rule-item reveal reveal-delay-2"><div class="rule-num">06</div><div class="rule-text"><h4 data-i18n="rule6_title">Бережное отношение к имуществу</h4><p data-i18n="rule6_desc">Ущерб, нанесённый имуществу общежития, возмещается жильцом за счёт собственных средств.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal" data-i18n="contact_label">Связаться с нами</div>
+  <h2 class="section-title reveal" data-i18n="contact_title">Подайте заявку<br>на заселение</h2>
+  <div class="divider reveal"></div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label" data-i18n="c_addr_label">Адрес</div><div class="info-val">ул. Жандосова 63, Алматы</div></div></div>
+      <div class="info-item"><div class="info-icon">📞</div><div><div class="info-label" data-i18n="c_phone_label">Телефон</div><div class="info-val">+7 (727) 309-02-09</div></div></div>
+      <div class="info-item"><div class="info-icon">✉️</div><div><div class="info-label" data-i18n="c_email_label">Email</div><div class="info-val">amk.almaty@edu.kz</div></div></div>
+      <div class="info-item"><div class="info-icon">🕐</div><div><div class="info-label" data-i18n="c_hours_label">Приёмные часы коменданта</div><div class="info-val" data-i18n="c_hours_val">Пн–Пт: 09:00 – 18:00</div></div></div>
+      <div class="info-item"><div class="info-icon">🚌</div><div><div class="info-label" data-i18n="c_bus_label">Транспорт</div><div class="info-val" data-i18n="c_bus_val">Автобусы: 44, 128, 79, 95 — ост. «Жандосова»</div></div></div>
+    </div>
+    <div class="form-card reveal reveal-delay-2">
+      <div class="form-title" data-i18n="form_title">Заявка на заселение</div>
+      <div class="form-row"><label data-i18n="form_name">ФИО</label><input type="text" data-i18n-placeholder="form_name_ph" placeholder="Иванов Иван Иванович"></div>
+      <div class="form-row"><label data-i18n="form_phone">Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+      <div class="form-row">
+        <label data-i18n="form_room">Тип комнаты</label>
+        <select>
+          <option value="" data-i18n="form_room_opt0">Выберите тип...</option>
+          <option data-i18n="form_room_opt1">1-местный (25 000 ₸/мес)</option>
+          <option data-i18n="form_room_opt2">2-местный (15 000 ₸/мес)</option>
+          <option data-i18n="form_room_opt3">3-местный (10 000 ₸/мес)</option>
+        </select>
+      </div>
+      <div class="form-row"><label data-i18n="form_comment">Комментарий</label><textarea data-i18n-placeholder="form_comment_ph" placeholder="Ваши пожелания или вопросы..."></textarea></div>
+      <button class="form-submit" data-i18n="form_submit" onclick="handleSubmit(this)">Отправить заявку →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-header">
+    <div class="section-label reveal" data-i18n="map_label">Как нас найти</div>
+    <h2 class="section-title reveal" data-i18n="map_title">Мы на карте</h2>
+    <p class="section-sub reveal" style="margin-bottom:1.5rem" data-i18n="map_sub">ул. Жандосова 63, Алматы — рядом с главным корпусом АМК</p>
+  </div>
+  <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2905.34!2d76.8724!3d43.2220!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836f6b1f1c1c1f%3A0x0!2z0J3QtdCz0LjQt9C40L3RgdC60LjQuSDQv9GA0L7RgdC_0LXQutGCINGD0Lsg0JbQsNC90LTQvtGB0L7QstCwIDYz!5e0!3m2!1sru!2skz!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">АЛМАТИНСКИЙ<br>МНОГОПРОФИЛЬНЫЙ<br><span>КОЛЛЕДЖ</span></div>
+  <div class="footer-links">
+    <a href="#about" data-i18n="nav_about">О нас</a>
+    <a href="#rooms" data-i18n="nav_rooms">Номера</a>
+    <a href="#amenities" data-i18n="nav_amenities">Удобства</a>
+    <a href="#rules" data-i18n="nav_rules">Правила</a>
+    <a href="#contact" data-i18n="nav_contact">Контакты</a>
+  </div>
+  <div class="footer-copy">© 2025 АМК Общежитие. ул. Жандосова 63, Алматы</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  ring.style.left   = e.clientX + 'px';
+  ring.style.top    = e.clientY + 'px';
+});
+
+// ── STARS ──
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + 1;
+  s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--del:-${(Math.random()*4).toFixed(1)}s;`;
+  starsEl.appendChild(s);
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── COUNTERS ──
+function animateCount(id, target, suffix='', duration=1800) {
+  const el = document.getElementById(id);
+  const start = performance.now();
+  const update = now => {
+    const t = Math.min((now-start)/duration,1);
+    const ease = 1-(1-t)**3;
+    el.textContent = Math.round(ease*target) + suffix;
+    if (t < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const heroObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animateCount('cnt1', 320, '');
+    animateCount('cnt2', 15, '');
+    animateCount('cnt3', 94, '%');
+    heroObs.disconnect();
+  }
+}, {threshold:.3});
+heroObs.observe(document.getElementById('hero'));
+
+// ── FORM ──
+function handleSubmit(btn) {
+  const lang = document.documentElement.getAttribute('data-lang');
+  const msg = lang === 'kz' ? '✓ Өтінім жіберілді!' : '✓ Заявка отправлена!';
+  btn.textContent = msg;
+  btn.style.background = '#22c55e';
+  btn.style.color = 'white';
+  setTimeout(() => {
+    btn.textContent = i18n[lang]['form_submit'];
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 3000);
+}
+
+// ── THEME TOGGLE ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('amk-theme', next);
+}
+// restore saved theme
+const savedTheme = localStorage.getItem('amk-theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+// ── I18N ──
+const i18n = {
+  ru: {
+    nav_about: 'О нас',
+    nav_rooms: 'Номера',
+    nav_amenities: 'Удобства',
+    nav_rules: 'Правила',
+    nav_contact: 'Контакты',
+    nav_apply: 'Подать заявку',
+    hero_tag: 'Алматинский Многопрофильный Колледж',
+    hero_title: 'Твой дом<br>на время <em>учёбы</em>',
+    hero_sub: 'Современное общежитие АМК — комфортное, безопасное и доступное жильё для студентов. Жандосова 63, Алматы.',
+    hero_btn1: 'Смотреть номера',
+    hero_btn2: 'Оставить заявку',
+    stat1: 'Мест в общежитии',
+    stat2: 'Лет работы',
+    stat3: 'Заполняемость',
+    card_title: 'Общежитие АМК',
+    card_addr: 'ул. Жандосова 63, Алматы',
+    badge1: 'Студентам АМК',
+    badge2: 'Охрана',
+    badge3: 'Столовая',
+    about_label: 'О нас',
+    about_title: 'Уютное место для<br>твоего развития',
+    about_accent: 'лет для студентов',
+    about_p1: 'Общежитие Алматинского Многопрофильного Колледжа расположено по адресу ул. Жандосова 63 и предоставляет комфортные условия проживания для студентов со всех уголков Казахстана.',
+    about_p2: 'Мы обеспечиваем безопасную и благоприятную среду, чтобы вы могли сосредоточиться на учёбе и саморазвитии, не беспокоясь о бытовых вопросах.',
+    about_li1: 'Круглосуточная охрана и видеонаблюдение',
+    about_li2: 'Вблизи учебных корпусов АМК и остановок транспорта',
+    about_li3: 'Регулярная уборка и обслуживание',
+    about_li4: 'Комендант и воспитатель на территории',
+    about_li5: 'Тихие часы и порядок в корпусах',
+    rooms_label: 'Варианты размещения',
+    rooms_title: 'Выберите свой номер',
+    rooms_sub: 'Мы предлагаем несколько форматов проживания — для тех, кто ценит уединение или предпочитает жить с однокурсниками.',
+    room1_tag: 'Популярный', room1_name: '2-местный номер',
+    room1_desc: 'Просторный номер на двух студентов. Две кровати, два рабочих места, общий шкаф. Отличный вариант для тех, кто хочет жить с другом или однокурсником.',
+    r1f1: '2 кровати', r1f2: '2 стола', r1f3: 'Шкаф',
+    room2_tag: 'Эконом', room2_name: '3-местный номер',
+    room2_desc: 'Бюджетный вариант для трёх студентов. Идеально для тех, кто приехал из другого города и хочет сэкономить на проживании.',
+    r2f1: '3 кровати', r2f2: '3 стола', r2f3: '3 шкафа',
+    room3_tag: 'Премиум', room3_name: '1-местный номер',
+    room3_desc: 'Индивидуальное пространство для тех, кто ценит тишину и уединение. Оборудован всем необходимым для комфортной жизни и учёбы.',
+    r3f1: 'Своя комната', r3f2: 'Рабочий стол', r3f3: 'Шкаф',
+    per_month: '/ месяц',
+    amen_label: 'Инфраструктура',
+    amen_title: 'Всё что нужно — рядом',
+    amen_sub: 'Общежитие оснащено всем необходимым для комфортного проживания и успешной учёбы.',
+    a1_name: 'Столовая', a1_desc: 'Горячее питание трижды в день. Завтрак, обед и ужин по доступным ценам.',
+    a2_name: 'Бесплатный Wi-Fi', a2_desc: 'Высокоскоростной интернет во всех комнатах и общих зонах общежития.',
+    a3_name: 'Охрана 24/7', a3_desc: 'Круглосуточная охрана, видеонаблюдение и пропускной режим для безопасности.',
+    a4_name: 'Душевые и санузлы', a4_desc: 'Раздельные санузлы на каждом этаже, регулярная уборка и дезинфекция.',
+    a5_name: 'Учебная комната', a5_desc: 'Специальная комната для подготовки к занятиям с удобными рабочими местами.',
+    a6_name: 'Прачечная', a6_desc: 'Стиральные машины на территории для самостоятельной стирки вещей.',
+    a7_name: 'Спортзона', a7_desc: 'Площадка для спортивных игр и физической активности на свежем воздухе.',
+    a8_name: 'Медпункт', a8_desc: 'Медицинский кабинет и первая помощь при необходимости для жильцов.',
+    rules_label: 'Порядок проживания',
+    rules_title: 'Правила общежития',
+    rules_sub: 'Соблюдение правил — залог комфорта и уважения для всех жильцов.',
+    rule1_title: 'Тихие часы', rule1_desc: 'С 23:00 до 07:00 — тихий час. Просьба соблюдать тишину и не мешать другим жильцам отдыхать.',
+    rule2_title: 'Пропускной режим', rule2_desc: 'Вход только по студенческому удостоверению или пропуску. Посетители допускаются до 21:00.',
+    rule3_title: 'Чистота и порядок', rule3_desc: 'Каждый жилец отвечает за чистоту в комнате и на своём этаже. Еженедельная проверка.',
+    rule4_title: 'Алкоголь и курение', rule4_desc: 'На территории общежития запрещено курение и употребление алкоголя. За нарушение — отчисление.',
+    rule5_title: 'Учёт посещаемости', rule5_desc: 'Отсутствие ночью без уважительной причины фиксируется. Необходимо уведомлять коменданта.',
+    rule6_title: 'Бережное отношение к имуществу', rule6_desc: 'Ущерб, нанесённый имуществу общежития, возмещается жильцом за счёт собственных средств.',
+    contact_label: 'Связаться с нами',
+    contact_title: 'Подайте заявку<br>на заселение',
+    c_addr_label: 'Адрес', c_phone_label: 'Телефон', c_email_label: 'Email',
+    c_hours_label: 'Приёмные часы коменданта', c_hours_val: 'Пн–Пт: 09:00 – 18:00',
+    c_bus_label: 'Транспорт', c_bus_val: 'Автобусы: 44, 128, 79, 95 — ост. «Жандосова»',
+    form_title: 'Заявка на заселение',
+    form_name: 'ФИО', form_name_ph: 'Иванов Иван Иванович',
+    form_phone: 'Телефон',
+    form_room: 'Тип комнаты',
+    form_room_opt0: 'Выберите тип...',
+    form_room_opt1: '1-местный (25 000 ₸/мес)',
+    form_room_opt2: '2-местный (15 000 ₸/мес)',
+    form_room_opt3: '3-местный (10 000 ₸/мес)',
+    form_comment: 'Комментарий', form_comment_ph: 'Ваши пожелания или вопросы...',
+    form_submit: 'Отправить заявку →',
+    map_label: 'Как нас найти',
+    map_title: 'Мы на карте',
+    map_sub: 'ул. Жандосова 63, Алматы — рядом с главным корпусом АМК',
+    ticker: ['🏠 КОМФОРТНОЕ ПРОЖИВАНИЕ','📚 РЯДОМ С УЧЕБНЫМ КОРПУСОМ','🔒 БЕЗОПАСНОСТЬ 24/7','🍽 СТОЛОВАЯ НА ТЕРРИТОРИИ','📶 БЕСПЛАТНЫЙ WI-FI','🌍 УЛ. ЖАНДОСОВА 63, АЛМАТЫ'],
+  },
+  kz: {
+    nav_about: 'Біз туралы',
+    nav_rooms: 'Бөлмелер',
+    nav_amenities: 'Қызметтер',
+    nav_rules: 'Ережелер',
+    nav_contact: 'Байланыс',
+    nav_apply: 'Өтінім беру',
+    hero_tag: 'Алматы Көпсалалы Колледжі',
+    hero_title: 'Оқу кезіндегі<br>сенің <em>үйің</em>',
+    hero_sub: 'АМК жатақханасы — студенттерге арналған ыңғайлы, қауіпсіз және қолжетімді тұрғын үй. Жандосова 63, Алматы.',
+    hero_btn1: 'Бөлмелерді қарау',
+    hero_btn2: 'Өтінім қалдыру',
+    stat1: 'Жатақхана орны',
+    stat2: 'Жыл жұмыс',
+    stat3: 'Толтырылуы',
+    card_title: 'АМК жатақханасы',
+    card_addr: 'Жандосова к-сі 63, Алматы',
+    badge1: 'АМК студенттеріне',
+    badge2: 'Күзет',
+    badge3: 'Асхана',
+    about_label: 'Біз туралы',
+    about_title: 'Дамуыңа арналған<br>жайлы орын',
+    about_accent: 'жыл студенттерге',
+    about_p1: 'Алматы Көпсалалы Колледжінің жатақханасы Жандосова к-сі 63 мекенжайында орналасқан және Қазақстанның барлық аймақтарынан келген студенттерге ыңғайлы тұрғын жай ұсынады.',
+    about_p2: 'Біз студенттерге тұрмыстық мәселелерді ойламай, оқуы мен өзін-өзі дамытуына назар аударуы үшін қауіпсіз ортаны қамтамасыз етеміз.',
+    about_li1: 'Тәулік бойы күзет және бейнебақылау',
+    about_li2: 'АМК оқу корпусы мен қоғамдық көлік аялдамасының жанында',
+    about_li3: 'Жүйелі тазалық пен техникалық қызмет',
+    about_li4: 'Аумақта комендант және тәрбиеші',
+    about_li5: 'Тыныштық сағаттары және тәртіп',
+    rooms_label: 'Орналастыру нұсқалары',
+    rooms_title: 'Бөлмеңізді таңдаңыз',
+    rooms_sub: 'Біз бірнеше орналастыру форматын ұсынамыз — жалғыздықты бағалайтындар немесе топтаспен тұруды жөн көретіндер үшін.',
+    room1_tag: 'Танымал', room1_name: '2 орынды бөлме',
+    room1_desc: 'Екі студентке арналған кең бөлме. Екі төсек, екі жұмыс орны, ортақ шкаф. Досымен немесе топтасымен тұрғысы келетіндерге тамаша нұсқа.',
+    r1f1: '2 төсек', r1f2: '2 үстел', r1f3: 'Шкаф',
+    room2_tag: 'Эконом', room2_name: '3 орынды бөлме',
+    room2_desc: 'Үш студентке арналған бюджеттік нұсқа. Басқа қаладан келгендер үшін тамаша — тұрғын жайға аз шығын жұмсаңыз.',
+    r2f1: '3 төсек', r2f2: '3 үстел', r2f3: '3 шкаф',
+    room3_tag: 'Премиум', room3_name: '1 орынды бөлме',
+    room3_desc: 'Тыныштық пен жеке кеңістікті бағалайтындарға арналған жеке бөлме. Ыңғайлы өмір мен оқуға барлық қажеттілік бар.',
+    r3f1: 'Жеке бөлме', r3f2: 'Жұмыс үстелі', r3f3: 'Шкаф',
+    per_month: '/ ай',
+    amen_label: 'Инфрақұрылым',
+    amen_title: 'Қажеттінің бәрі — қасыңда',
+    amen_sub: 'Жатақхана ыңғайлы тұруға және табысты оқуға барлық қажеттілікпен жабдықталған.',
+    a1_name: 'Асхана', a1_desc: 'Күніне үш рет ыстық тамақ. Таңертеңгі ас, түскі ас және кешкі ас қолжетімді бағамен.',
+    a2_name: 'Тегін Wi-Fi', a2_desc: 'Барлық бөлмелер мен ортақ аймақтарда жылдам интернет.',
+    a3_name: 'Күзет 24/7', a3_desc: 'Тәулік бойы күзет, бейнебақылау және өткізу режимі қауіпсіздік үшін.',
+    a4_name: 'Душ және дәретхана', a4_desc: 'Әрбір қабатта бөлек санузелдер, жүйелі тазалық.',
+    a5_name: 'Оқу бөлмесі', a5_desc: 'Сабаққа дайындалуға арналған ыңғайлы жұмыс орны бар арнайы бөлме.',
+    a6_name: 'Кір жуатын бөлме', a6_desc: 'Аумақта өзіндік кір жууға арналған кір жуатын машиналар.',
+    a7_name: 'Спорт алаңы', a7_desc: 'Спорттық ойындар мен бөлек демалуға арналған ашық алаң.',
+    a8_name: 'Медпункт', a8_desc: 'Тұрғындарға қажет болған жағдайда дәрігерлік кабинет және алғашқы жәрдем.',
+    rules_label: 'Тұру тәртібі',
+    rules_title: 'Жатақхана ережелері',
+    rules_sub: 'Ережелерді сақтау — барлық тұрғындар үшін жайлылық пен сыйластықтың кепілі.',
+    rule1_title: 'Тыныштық сағаттары', rule1_desc: 'Сағат 23:00-ден 07:00-ге дейін тыныштық сағаты. Басқа тұрғындарды мазаламауыңызды сұраймыз.',
+    rule2_title: 'Өткізу режимі', rule2_desc: 'Кіру тек студенттік куәлік немесе өткізу арқылы. Қонақтар 21:00-ге дейін рұқсат етіледі.',
+    rule3_title: 'Тазалық пен тәртіп', rule3_desc: 'Әрбір тұрғын өз бөлмесі мен қабатының тазалығына жауап береді. Апта сайынғы тексеру.',
+    rule4_title: 'Алкоголь және темекі', rule4_desc: 'Жатақхана аумағында темекі шегу және алкоголь тұтыну тыйым салынған. Бұзған жағдайда — шығарылады.',
+    rule5_title: 'Қатысушылық есебі', rule5_desc: 'Дәлелді себепсіз түнде болмау тіркеледі. Комендантты хабардар ету қажет.',
+    rule6_title: 'Мүлікке ұқыпты қарау', rule6_desc: 'Жатақхана мүлкіне келтірілген зиян тұрғын тарапынан өтеледі.',
+    contact_label: 'Бізбен байланысыңыз',
+    contact_title: 'Тұруға өтінім<br>беріңіз',
+    c_addr_label: 'Мекенжай', c_phone_label: 'Телефон', c_email_label: 'Эл. пошта',
+    c_hours_label: 'Комендант қабылдау сағаттары', c_hours_val: 'Дс–Жм: 09:00 – 18:00',
+    c_bus_label: 'Көлік', c_bus_val: 'Автобустар: 44, 128, 79, 95 — «Жандосова» аялдамасы',
+    form_title: 'Тұруға өтінім',
+    form_name: 'Т.А.Ә.', form_name_ph: 'Иванов Иван Иванович',
+    form_phone: 'Телефон',
+    form_room: 'Бөлме түрі',
+    form_room_opt0: 'Түрін таңдаңыз...',
+    form_room_opt1: '1 орынды (25 000 ₸/ай)',
+    form_room_opt2: '2 орынды (15 000 ₸/ай)',
+    form_room_opt3: '3 орынды (10 000 ₸/ай)',
+    form_comment: 'Пікір', form_comment_ph: 'Тілектеріңіз немесе сұрақтарыңыз...',
+    form_submit: 'Өтінім жіберу →',
+    map_label: 'Бізді қалай табуға болады',
+    map_title: 'Картада',
+    map_sub: 'Жандосова к-сі 63, Алматы — АМК-ның басты корпусының жанында',
+    ticker: ['🏠 ЫҢҒАЙЛЫ ТҰРУ','📚 ОҚУ КОРПУСЫНЫҢ ЖАНЫНДА','🔒 ҚАУІПСІЗДІК 24/7','🍽 АУМАҚТА АСХАНА','📶 ТЕГІН WI-FI','🌍 ЖАНДОСОВА К-СІ 63, АЛМАТЫ'],
+  }
+};
+
+let currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'kz' ? 'kk' : 'ru');
+  localStorage.setItem('amk-lang', lang);
+
+  // toggle active button
+  document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+  document.getElementById('btnKz').classList.toggle('active', lang === 'kz');
+
+  const t = i18n[lang];
+
+  // update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+
+  // update placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key]) el.setAttribute('placeholder', t[key]);
+  });
+
+  // update ticker
+  const tickerSpans = document.querySelectorAll('#tickerInner span');
+  const tItems = t.ticker;
+  tickerSpans.forEach((span, i) => {
+    span.textContent = tItems[i % tItems.length];
+  });
+}
+
+// restore saved lang
+const savedLang = localStorage.getItem('amk-lang');
+if (savedLang && savedLang !== 'ru') setLang(savedLang);
+</script>
+</body>
+</html>
